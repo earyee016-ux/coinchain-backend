@@ -6,7 +6,7 @@ const getAllCryptos = async (req, res) => {
     const cryptos = await Crypto.find()
     res.status(200).json(cryptos)
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An error occured', error: error.message })
   }
 }
 
@@ -17,7 +17,7 @@ const getTopGainers = async (req, res) => {
       .sort({ change: -1 })
     res.status(200).json(gainers)
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An error occured', error: error.message })
   }
 }
 
@@ -28,7 +28,7 @@ const getNewListings = async (req, res) => {
       .sort({ createdAt: -1 })
     res.status(200).json(newListings)
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An error occured', error: error.message })
   }
 }
 
@@ -46,12 +46,12 @@ const addCrypto = async (req, res) => {
     })
 
     res.status(201).json({
-      message: 'Cryptocurrency added successfully',
+      message: 'New coin added successfully',
       crypto,
     })
 
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An  error occured', error: error.message })
   }
 }
 

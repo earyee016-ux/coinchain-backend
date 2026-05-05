@@ -10,7 +10,7 @@ const protect = async (req, res, next) => {
     }
 
     if (!token) {
-      return res.status(401).json({ message: 'Not authorized, no token' })
+      return res.status(401).json({ message: 'Please Login to access this page' })
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
@@ -18,7 +18,7 @@ const protect = async (req, res, next) => {
     next()
 
   } catch (error) {
-    res.status(401).json({ message: 'Not authorized, token failed' })
+    res.status(401).json({ message: 'This session has expired' })
   }
 }
 

@@ -10,7 +10,7 @@ const register = async (req, res) => {
     // Check if user already exists
     const existingUser = await User.findOne({ email })
     if (existingUser) {
-      return res.status(400).json({ message: 'User already exists' })
+      return res.status(400).json({ message: 'This account already exists' })
     }
 
     // Hash password
@@ -31,7 +31,7 @@ const register = async (req, res) => {
     )
 
     res.status(201).json({
-      message: 'User registered successfully',
+      message: 'Registered successfully',
       token,
       user: {
         id: user._id,
@@ -41,7 +41,7 @@ const register = async (req, res) => {
     })
 
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An error occured', error: error.message })
   }
 }
 
@@ -53,13 +53,13 @@ const login = async (req, res) => {
     // Check if user exists
     const user = await User.findOne({ email })
     if (!user) {
-      return res.status(400).json({ message: 'Invalid credentials' })
+      return res.status(400).json({ message: ' Incorrect Email or Password' })
     }
 
     // Check password
     const isMatch = await bcrypt.compare(password, user.password)
     if (!isMatch) {
-      return res.status(400).json({ message: 'Invalid credentials' })
+      return res.status(400).json({ message: 'Invalid password' })
     }
 
     // Create token
@@ -80,7 +80,7 @@ const login = async (req, res) => {
     })
 
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An error occured', error: error.message })
   }
 }
 
@@ -90,7 +90,7 @@ const getProfile = async (req, res) => {
     const user = await User.findById(req.user.id).select('-password')
     res.status(200).json(user)
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'An error occured', error: error.message })
   }
 }
 

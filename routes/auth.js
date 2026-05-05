@@ -9,7 +9,7 @@ router.post('/register', register)
 // Login
 router.post('/login', login)
 
-// Get Profile (protected)
+// Get Profile
 router.get('/profile', protect, getProfile)
 
 module.exports = router
